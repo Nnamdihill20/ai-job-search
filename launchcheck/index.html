@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>LaunchCheck MVP Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top band">
+  <div class="wrap top-in">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="8" fill="currentColor"/><path d="M11 21l6 6 12-14" fill="none" stroke="var(--panel)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <p class="name">LaunchCheck</p>
+        <p class="tag">Five-stage release audit for your MVP</p>
+      </div>
+    </div>
+    <button type="button" class="btn ghost" id="resetBtn">Start new audit</button>
+  </div>
+</header>
+
+<main id="main" class="band">
+  <div class="wrap">
+    <nav aria-label="Audit progress" id="progress" class="track"></nav>
+    <div id="confirmReset" class="notice" hidden role="alertdialog" aria-labelledby="confirmTitle">
+      <p id="confirmTitle"><strong>Start a new audit?</strong> This clears the current MVP, all answers and comments.</p>
+      <div class="row"><button type="button" class="btn danger" id="confirmYes">Yes, clear everything</button><button type="button" class="btn ghost" id="confirmNo">Keep my audit</button></div>
+    </div>
+    <section id="view" aria-live="polite"></section>
+  </div>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>LaunchCheck is a basic educational audit. Passing this checklist does not constitute professional cybersecurity certification.</p>
+    <p>Your answers are saved only in this browser (local storage). Nothing is sent to a server.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
