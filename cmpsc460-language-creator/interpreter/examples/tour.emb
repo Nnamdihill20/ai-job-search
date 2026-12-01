@@ -1,0 +1,88 @@
+# A tour of Ember's features (one section per language component)
+
+# --- Data types ---
+let age = 21                    # int
+let gpa = 3.75                  # float
+let name = "Ada"                # string
+let enrolled = true             # bool
+let nothing = nil               # nil
+let scores = [90, 85, 77]       # list
+show "Types:", type(age), type(gpa), type(name), type(enrolled), type(nothing), type(scores)
+
+# --- Operators ---
+show "Arithmetic:", 7 + 3, 7 - 3, 7 * 3, 7 / 2, 7 % 3, 7.0 / 2
+show "Comparison:", 7 > 3, 7 == 7, "a" < "b", 3 != 3
+show "Logical:", true and false, true or false, not enrolled
+show "Concatenation: " + name + " is " + age
+
+# --- Variables and scope ---
+let x = "global"
+if true then
+    let x = "inner block"       # shadows the outer x inside this block only
+    show "Inside block:", x
+end
+show "Outside block:", x
+
+# --- Control flow ---
+if gpa >= 3.5 then
+    show name, "is on the Dean's list"
+elif gpa >= 2.0 then
+    show name, "is in good standing"
+else
+    show name, "is on probation"
+end
+
+let total = 0
+for i in 1 to 5 do
+    total = total + i
+end
+show "Sum 1..5 =", total
+
+let n = 10
+while n > 0 do
+    n = n - 3
+    if n < 3 then
+        break
+    end
+end
+show "Loop stopped at", n
+
+# --- Functions (parameters, return values, recursion, closures) ---
+func factorial(k)
+    if k <= 1 then
+        return 1
+    end
+    return k * factorial(k - 1)
+end
+show "5! =", factorial(5)
+
+func make_counter()
+    let count = 0
+    func next()
+        count = count + 1
+        return count
+    end
+    return next
+end
+let counter = make_counter()
+counter()
+counter()
+show "Counter after 3 calls:", counter()
+
+# --- Libraries (built-in functions) ---
+push(scores, 100)
+show "Scores:", scores, "count:", len(scores), "best:", max(90, 85, 77, 100)
+show "sqrt(144) =", sqrt(144), " pow(2, 10) =", pow(2, 10), " upper:", upper(name)
+show "int(\"42\") + 1 =", int("42") + 1
+
+# --- Error handling ---
+try
+    show scores[10]
+catch e
+    show "Handled ->", e
+end
+try
+    show undefined_variable
+catch e
+    show "Handled ->", e
+end

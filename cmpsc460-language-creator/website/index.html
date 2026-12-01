@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language Creator AI</title>
+  <meta name="description" content="Design, build and run your own programming language in 11 guided stages.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D9480F'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Language Creator AI home">
+      <span class="logo" aria-hidden="true">{ }</span>
+      <span class="brand-text">Language Creator <b>AI</b> <span id="brand-lang" class="brand-lang"></span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" data-view="home" href="#home">Home</a>
+      <a class="nav-link" data-view="design" href="#design">Designer <span id="nav-progress" class="pill">0/11</span></a>
+      <a class="nav-link" data-view="playground" href="#playground">Playground</a>
+      <a class="nav-link" data-view="generate" href="#generate">Generate</a>
+      <a class="nav-link" data-view="manual" href="#manual">User Manual</a>
+      <a class="nav-link" data-view="technical" href="#technical">Technical Manual</a>
+    </nav>
+    <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HOME ============================== -->
+    <section id="view-home" class="view" tabindex="-1" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">CMPSC 460 · Principles of Programming Languages</p>
+          <h1 id="home-title">Design, build and run your own programming language</h1>
+          <p class="lead">Language Creator AI guides you through the <b>11 essential components</b> of a programming language,
+            suggests designs for each one, and generates a <b>working interpreter</b> in Python or DrRacket that runs your language.</p>
+          <form id="start-form" class="start-form" novalidate>
+            <div class="field-row">
+              <label class="field"><span>Name of your new language</span>
+                <input id="lang-name" type="text" maxlength="40" placeholder="e.g. Ember, Nova, Quill" autocomplete="off" required aria-describedby="name-error"></label>
+              <label class="field field-small"><span>File extension</span>
+                <input id="lang-ext" type="text" maxlength="8" placeholder=".emb" autocomplete="off"></label>
+            </div>
+            <p id="name-error" class="field-error" hidden>Please give your language a name first.</p>
+            <fieldset class="impl-choice">
+              <legend>Implementation language for the prototype</legend>
+              <label class="impl-card"><input type="radio" name="impl" value="python" checked>
+                <span class="impl-body"><span class="impl-title">Python 3</span><span class="impl-desc">Full interpreter: all features, REPL, token &amp; AST views.</span></span></label>
+              <label class="impl-card"><input type="radio" name="impl" value="racket">
+                <span class="impl-body"><span class="impl-title">DrRacket</span><span class="impl-desc">Core-subset interpreter written in Racket. Press Run in DrRacket.</span></span></label>
+            </fieldset>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Start designing →</button>
+              <button type="button" id="load-sample" class="btn btn-ghost">Load the sample language (Ember)</button>
+            </div>
+          </form>
+          <div id="home-resume" class="resume" hidden>
+            <span id="home-resume-text"></span>
+            <a href="#design" class="btn btn-sm btn-ghost">Continue</a>
+            <button type="button" id="reset-all" class="btn btn-sm btn-link">Start over</button>
+          </div>
+        </div>
+        <div class="hero-demo" aria-label="Example program and output">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>calculator.emb</span></div>
+<pre class="code code-dark"><code><span class="c"># Arithmetic Calculator in Ember</span>
+<span class="k">let</span> number1 = <span class="n">20</span>
+<span class="k">let</span> number2 = <span class="n">5</span>
+
+<span class="k">show</span> <span class="s">"Addition:"</span>, number1 + number2
+<span class="k">show</span> <span class="s">"Subtraction:"</span>, number1 - number2
+<span class="k">show</span> <span class="s">"Multiplication:"</span>, number1 * number2
+<span class="k">show</span> <span class="s">"Division:"</span>, number1 / number2</code></pre>
+          </div>
+          <div class="window window-out"><div class="window-bar"><i></i><i></i><i></i><span>output</span></div>
+<pre class="code code-dark"><code>Addition: 25
+Subtraction: 15
+Multiplication: 100
+Division: 4</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">How it works</h2>
+      <ol class="flow">
+        <li><span class="flow-num">1</span><b>Name it</b><span>Choose a name and Python or DrRacket.</span></li>
+        <li><span class="flow-num">2</span><b>Design 11 components</b><span>Read each explanation, pick from suggestions, answer guiding questions.</span></li>
+        <li><span class="flow-num">3</span><b>Test it live</b><span>Run programs in your own syntax in the browser Playground.</span></li>
+        <li><span class="flow-num">4</span><b>Generate</b><span>Download the interpreter, sample programs and specification as a ZIP.</span></li>
+      </ol>
+
+      <h2 class="section-title">The 11 components</h2>
+      <div class="component-grid" id="component-grid"></div>
+    </section>
+
+    <!-- ============================== DESIGNER ============================== -->
+    <section id="view-design" class="view" tabindex="-1" aria-label="Language designer">
+      <div class="progress-wrap">
+        <div id="progress-bar" class="progress" role="progressbar" aria-label="Design progress" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><div id="progress-fill" class="progress-fill"></div></div>
+        <p id="progress-label" class="progress-label"></p>
+      </div>
+      <div class="designer">
+        <nav class="sidebar" aria-label="Stages"><ol id="stepper" class="stepper"></ol></nav>
+        <div class="stage-col">
+          <article id="stage" class="stage" aria-labelledby="stage-title"></article>
+          <div class="stage-nav">
+            <button type="button" id="prev-stage" class="btn btn-ghost">← Previous</button>
+            <button type="button" id="next-stage" class="btn btn-primary">Next stage →</button>
+          </div>
+        </div>
+        <aside class="assistant" aria-labelledby="assistant-title">
+          <div class="assistant-head">
+            <span class="assistant-avatar" aria-hidden="true">✦</span>
+            <div><h3 id="assistant-title">Design Assistant</h3><p class="small muted">Built-in, rule-based helper (works offline)</p></div>
+          </div>
+          <div id="assistant-body" aria-live="polite"></div>
+          <div class="assistant-actions">
+            <button type="button" id="assist-recommend" class="btn btn-sm btn-ghost">Apply recommended options</button>
+            <button type="button" id="assist-draft" class="btn btn-sm btn-ghost">Draft answers for me</button>
+          </div>
+          <p class="small muted">Drafts are a starting point - rewrite them in your own words.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================== GENERATE ============================== -->
+    <section id="view-generate" class="view" tabindex="-1" aria-labelledby="gen-title">
+      <header class="page-head">
+        <p class="eyebrow">Final step</p>
+        <h1 id="gen-title">Generate your language</h1>
+        <p class="lead">Review your design, then download a working prototype: the interpreter, the arithmetic calculator written in your language, a division-by-zero demo and the full specification.</p>
+      </header>
+      <div id="gen-problems"></div>
+      <div class="gen-grid">
+        <section class="card">
+          <h2>Download prototype</h2>
+          <fieldset class="impl-choice impl-compact">
+            <legend>Implementation</legend>
+            <label class="impl-card"><input type="radio" name="impl2" value="python"><span class="impl-body"><span class="impl-title">Python 3</span></span></label>
+            <label class="impl-card"><input type="radio" name="impl2" value="racket"><span class="impl-body"><span class="impl-title">DrRacket</span></span></label>
+          </fieldset>
+          <div class="dl-list">
+            <button type="button" class="btn btn-primary gen-btn" data-gen="zip">⬇ Download complete prototype (.zip)</button>
+            <button type="button" class="btn btn-ghost gen-btn" data-gen="interp" id="dl-interp">Interpreter</button>
+            <button type="button" class="btn btn-ghost gen-btn" data-gen="calc">Calculator program</button>
+            <button type="button" class="btn btn-ghost gen-btn" data-gen="spec">Language specification (.md)</button>
+            <button type="button" class="btn btn-ghost" data-gen="play">Open calculator in Playground</button>
+          </div>
+          <h3>Keywords</h3>
+          <div id="gen-keywords" class="kw-grid"></div>
+        </section>
+        <section class="card">
+          <h2>Arithmetic calculator</h2>
+          <p class="small muted">Generated in your syntax and executed live by the in-browser interpreter.</p>
+          <pre class="code"><code id="gen-program"></code></pre>
+          <h3>Output</h3>
+          <pre class="code code-out"><code id="gen-output"></code></pre>
+        </section>
+      </div>
+      <section class="card">
+        <h2>Design summary</h2>
+        <div class="table-wrap">
+          <table id="gen-table" class="table">
+            <thead><tr><th>#</th><th>Component</th><th>Your design</th><th>Prototype</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================== PLAYGROUND ============================== -->
+    <section id="view-playground" class="view" tabindex="-1" aria-labelledby="play-title">
+      <header class="page-head page-head-row">
+        <div><p class="eyebrow">Playground</p><h1 id="play-title">Run <span id="play-lang">your language</span></h1></div>
+        <div class="toolbar">
+          <label class="sr-only" for="example-select">Load an example</label>
+          <select id="example-select">
+            <option value="">Load example…</option>
+            <option value="calculator">Arithmetic calculator</option>
+            <option value="division">Division by zero</option>
+            <option value="tour">Language tour</option>
+          </select>
+          <button type="button" id="download-code" class="btn btn-ghost btn-sm">Save file</button>
+          <button type="button" id="run-btn" class="btn btn-primary">▶ Run <kbd>Ctrl+Enter</kbd></button>
+        </div>
+      </header>
+      <p id="play-warning" class="alert alert-warn" hidden></p>
+      <div class="play-grid">
+        <div class="editor-wrap">
+          <pre id="gutter" class="gutter" aria-hidden="true">1</pre>
+          <label class="sr-only" for="editor">Program source</label>
+          <textarea id="editor" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+        </div>
+        <div class="out-wrap">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-tab="output" role="tab" aria-selected="true">Output</button>
+            <button type="button" class="tab" data-tab="tokens" role="tab" aria-selected="false">Tokens</button>
+            <button type="button" class="tab" data-tab="ast" role="tab" aria-selected="false">Syntax tree</button>
+          </div>
+          <div id="play-output" class="output" aria-live="polite"><span class="muted">Press Run to execute the program.</span></div>
+        </div>
+      </div>
+      <section class="card"><h2>Quick reference</h2><div id="play-ref"></div></section>
+    </section>
+
+    <!-- ============================== USER MANUAL ============================== -->
+    <section id="view-manual" class="view doc" tabindex="-1" aria-labelledby="manual-title">
+      <header class="page-head"><p class="eyebrow">Documentation</p><h1 id="manual-title">User Manual</h1>
+        <p class="lead">How to design a language with this site, and how to write programs in it.</p></header>
+      <div class="doc-body">
+        <h2>1. Getting started</h2>
+        <ol>
+          <li>On the <a href="#home">Home</a> page type a <b>name</b> for your language and, optionally, a file extension.</li>
+          <li>Choose the <b>implementation language</b>: <b>Python 3</b> (complete interpreter) or <b>DrRacket</b> (core subset).</li>
+          <li>Press <b>Start designing</b>. Or press <b>Load the sample language</b> to see a fully designed example called Ember.</li>
+        </ol>
+        <h2>2. Designing the 11 components</h2>
+        <p>Each stage of the <a href="#design">Designer</a> contains:</p>
+        <ul>
+          <li><b>What it means</b> - a short explanation of the component.</li>
+          <li><b>Design suggestions</b> - at least two options per decision. Options marked <span class="badge badge-ok">Implemented</span> are supported by the generated interpreter; <span class="badge badge-design">Design only</span> options are documented as future work. Some decisions accept <b>your own</b> keyword.</li>
+          <li><b>Questions</b> - answer them to justify your design (they appear in the generated specification).</li>
+          <li><b>How it works</b>, an <b>example</b> written in your current syntax, and the <b>implementation status</b>.</li>
+        </ul>
+        <p>Use <b>Previous / Next</b> or the stage list to move around. The progress bar counts stages where every decision has been made. Your work is saved automatically in this browser.</p>
+        <p>The <b>Design Assistant</b> on the right checks your choices (for example, duplicated keywords or design-only options), offers tips, can apply recommended options, and can draft answers that you should then rewrite.</p>
+        <h2>3. Testing in the Playground</h2>
+        <p>The <a href="#playground">Playground</a> runs programs written in <em>your</em> keywords instantly in the browser. Load an example, edit it and press <b>Run</b> (or Ctrl+Enter). The <b>Tokens</b> and <b>Syntax tree</b> tabs show the lexer and parser output.</p>
+        <h2>4. Generating the prototype</h2>
+        <p>On <a href="#generate">Generate</a>, review the summary and download the ZIP. It contains the interpreter, <code>calculator</code>, <code>division_by_zero</code> and <code>tour</code> programs, <code>LANGUAGE_SPEC.md</code> and a <code>README.txt</code>.</p>
+        <pre class="code"><code># Python
+python mylang.py calculator.mylg
+python mylang.py --tokens calculator.mylg
+python mylang.py --ast calculator.mylg
+python mylang.py                # interactive REPL
+
+# DrRacket: open mylang.rkt and press Run
+racket mylang.rkt calculator.mylg</code></pre>
+        <h2>5. Language reference (default Ember keywords)</h2>
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th>Feature</th><th>Syntax</th></tr></thead>
+          <tbody>
+            <tr><td>Comment</td><td><code># text</code></td></tr>
+            <tr><td>Declare / assign</td><td><code>let x = 20</code> · <code>x = x + 1</code></td></tr>
+            <tr><td>Output</td><td><code>show "Total:", x</code> (values separated by a space)</td></tr>
+            <tr><td>Types</td><td><code>20</code> int · <code>3.5</code> float · <code>"hi"</code> string · <code>true/false</code> · <code>nil</code> · <code>[1, 2]</code> list</td></tr>
+            <tr><td>Operators</td><td><code>+ - * / %</code> · <code>== != &lt; &lt;= &gt; &gt;=</code> · <code>and or not</code> (or <code>&amp;&amp; || !</code>)</td></tr>
+            <tr><td>Condition</td><td><code>if c then … elif c then … else … end</code></td></tr>
+            <tr><td>Loops</td><td><code>while c do … end</code> · <code>for i in 1 to 10 do … end</code> · <code>break</code></td></tr>
+            <tr><td>Function</td><td><code>func add(a, b) return a + b end</code> · <code>add(20, 5)</code></td></tr>
+            <tr><td>Errors</td><td><code>try … catch err … end</code> · <code>throw "message"</code></td></tr>
+            <tr><td>Built-ins</td><td><code>len str int float type abs max min pow round sqrt push pop upper lower ask</code></td></tr>
+          </tbody>
+        </table></div>
+        <h2>6. Error messages</h2>
+        <p>Errors show the kind, a message and the line: <code>Error [line 9] DivisionByZero: cannot divide 20 by zero</code>. Kinds: LexError, SyntaxError, NameError, TypeError, ValueError, IndexError, DivisionByZero, StackOverflow, UserError.</p>
+      </div>
+    </section>
+
+    <!-- ============================== TECHNICAL MANUAL ============================== -->
+    <section id="view-technical" class="view doc" tabindex="-1" aria-labelledby="tech-title">
+      <header class="page-head"><p class="eyebrow">Documentation</p><h1 id="tech-title">Technical Manual</h1>
+        <p class="lead">Architecture of the interpreter and of this website.</p></header>
+      <div class="doc-body">
+        <h2>1. Interpreter pipeline</h2>
+        <div class="pipeline" role="img" aria-label="Source code goes to the Lexer, which produces tokens for the Parser, which builds an AST that the Interpreter evaluates to produce output">
+          <div class="pipe">Source<br><small>text</small></div><span class="arrow">→</span>
+          <div class="pipe pipe-a">Lexer<br><small>tokens</small></div><span class="arrow">→</span>
+          <div class="pipe pipe-a">Parser<br><small>AST</small></div><span class="arrow">→</span>
+          <div class="pipe pipe-a">Interpreter<br><small>tree-walking</small></div><span class="arrow">→</span>
+          <div class="pipe">Output<br><small>or error</small></div>
+        </div>
+        <ul>
+          <li><b>Lexer</b> - scans characters into tokens <code>(type, value, line)</code>: NUMBER, STRING, IDENT, KEYWORD, OP, NEWLINE, EOF. Keyword spellings come from the <code>KEYWORDS</code> configuration and are mapped to canonical names, so the parser never depends on the user's spelling.</li>
+          <li><b>Parser</b> - recursive descent; one method per grammar rule. Produces AST nodes such as <code>Let</code>, <code>Show</code>, <code>If</code>, <code>Binary</code>, <code>Call</code>.</li>
+          <li><b>Interpreter</b> - walks the AST. Scopes are a chain of <code>Environment</code> objects (one per block). <code>return</code> and <code>break</code> are implemented with internal exceptions.</li>
+          <li><b>Errors</b> - every problem is an <code>EmberError(kind, message, line)</code>; <code>try/catch</code> catches it, otherwise it is printed and the program exits with status 1.</li>
+        </ul>
+        <h2>2. Grammar (EBNF)</h2>
+<pre class="code"><code>program     = { statement } ;
+statement   = ( let | show | if | while | for | funcdecl | return
+              | try | throw | "break" | assignment | expression ) separator ;
+let         = LET IDENT "=" expression ;
+show        = SHOW expression { "," expression } ;
+if          = "if" expression "then" block { "elif" expression "then" block }
+              [ "else" block ] END ;
+while       = "while" expression "do" block END ;
+for         = "for" IDENT "in" expression "to" expression "do" block END ;
+funcdecl    = FUNC IDENT "(" [ IDENT { "," IDENT } ] ")" block END ;
+return      = "return" [ expression ] ;
+try         = TRY block CATCH IDENT block END ;
+throw       = "throw" expression ;
+assignment  = ( IDENT | postfix "[" expression "]" ) "=" expression ;
+expression  = orExpr ;
+orExpr      = andExpr { ( "or" | "||" ) andExpr } ;
+andExpr     = notExpr { ( "and" | "&amp;&amp;" ) notExpr } ;
+notExpr     = ( "not" | "!" ) notExpr | comparison ;
+comparison  = additive { ( "==" | "!=" | "&lt;" | "&lt;=" | "&gt;" | "&gt;=" ) additive } ;
+additive    = term { ( "+" | "-" ) term } ;
+term        = unary { ( "*" | "/" | "%" ) unary } ;
+unary       = "-" unary | postfix ;
+postfix     = primary { "(" [ args ] ")" | "[" expression "]" } ;
+primary     = NUMBER | STRING | "true" | "false" | "nil" | IDENT
+            | "(" expression ")" | "[" [ args ] "]" ;
+separator   = NEWLINE | ";" ;     (* UPPERCASE = configurable keyword *)</code></pre>
+        <h2>3. Files</h2>
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th>File</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>interpreter/ember.py</code></td><td>Reference interpreter (Python 3, standard library only): lexer, parser, interpreter, REPL, <code>--tokens</code>/<code>--ast</code>.</td></tr>
+            <tr><td><code>interpreter/ember.rkt</code></td><td>Core-subset interpreter in Racket for DrRacket.</td></tr>
+            <tr><td><code>interpreter/tests/test_ember.py</code></td><td>Unit tests (unittest) for every component.</td></tr>
+            <tr><td><code>website/index.html</code>, <code>css/styles.css</code></td><td>Single-page application markup and styles.</td></tr>
+            <tr><td><code>website/js/stages.js</code></td><td>Content of the 11 stages: explanations, suggestions, questions, examples, status.</td></tr>
+            <tr><td><code>website/js/ember.js</code></td><td>JavaScript port of the interpreter used by the Playground.</td></tr>
+            <tr><td><code>website/js/app.js</code></td><td>Routing, wizard state, Design Assistant, generators and ZIP writer.</td></tr>
+            <tr><td><code>website/js/templates.js</code></td><td>Python and Racket interpreter sources embedded for download (built by <code>tools/build_templates.py</code>).</td></tr>
+          </tbody>
+        </table></div>
+        <h2>4. How the prototype is generated</h2>
+        <p>Both interpreters start with a configuration block between <code>BEGIN CONFIG</code> and <code>END CONFIG</code> markers. The website builds a configuration from your choices (keyword spellings, comment marker, division rule) and replaces that block in the embedded source. Because the lexer maps your spellings to canonical keywords, the rest of the interpreter is unchanged and already tested. The ZIP is created in the browser with a small STORE-method ZIP writer (CRC-32 included), so the site needs no server or internet connection.</p>
+        <h2>5. Memory model</h2>
+        <p>Values and environments are ordinary heap objects of the host language. A function value keeps a reference to the environment where it was defined (a closure). When no references remain, the Python / Racket / JavaScript garbage collector reclaims them. Recursion is capped at 200 nested calls (<code>StackOverflow</code>); the Playground also stops programs after 2,000,000 steps to protect the browser from infinite loops.</p>
+        <h2>6. Testing</h2>
+<pre class="code"><code>cd interpreter
+python -m unittest discover tests        # 24 unit tests
+python ember.py examples/calculator.emb  # required exercise
+racket ember.rkt examples/calculator.emb # DrRacket version</code></pre>
+        <p>The same example programs were run through the Python, Racket and JavaScript implementations and produce identical output.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Language Creator AI · CMPSC 460 Principles of Programming Languages · Runs entirely in your browser</p>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/ember.js"></script>
+  <script src="js/stages.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Home page component grid (static content from stages.js)
+    document.getElementById("component-grid").innerHTML = STAGES.map(function (s, i) {
+      return '<a class="component" href="#design/' + (i + 1) + '"><span class="component-num">' + (i + 1) +
+        '</span><b>' + s.title + '</b><span>' + s.summary + '</span></a>';
+    }).join("");
+  </script>
+</body>
+</html>

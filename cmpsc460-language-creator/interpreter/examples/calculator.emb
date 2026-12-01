@@ -1,0 +1,10 @@
+# Arithmetic Calculator - written in Ember
+# Declares two integers and shows the four basic operations.
+
+let number1 = 20
+let number2 = 5
+
+show "Addition:", number1 + number2
+show "Subtraction:", number1 - number2
+show "Multiplication:", number1 * number2
+show "Division:", number1 / number2

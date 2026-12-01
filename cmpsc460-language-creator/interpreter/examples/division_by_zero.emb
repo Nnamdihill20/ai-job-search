@@ -1,0 +1,29 @@
+# Division by zero - handled and unhandled
+let number1 = 20
+let number2 = 0
+
+# 1) Handled: the error is caught and a friendly message is shown
+try
+    show "Division:", number1 / number2
+catch err
+    show "Caught an error ->", err
+end
+
+# 2) A function that validates its input and throws its own error
+func safe_divide(a, b)
+    if b == 0 then
+        throw "safe_divide: the divisor must not be zero"
+    end
+    return a / b
+end
+
+try
+    show safe_divide(number1, number2)
+catch problem
+    show "Caught an error ->", problem
+end
+
+# 3) Unhandled: the program stops with an error report and line number
+show "Now dividing without protection..."
+show "Division:", number1 / number2
+show "This line is never reached"
