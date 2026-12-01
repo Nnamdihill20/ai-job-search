@@ -271,7 +271,7 @@ pres.addSection({ title: "Conclusions" });
   s.addText("Conclusions and AI Assistance", { placeholder: "title" });
   const cols = [
     ["What I built", ["Language Creator AI: interactive 11-stage designer, playground, generator, manuals", "Ember interpreters in Python (full) and DrRacket (core)", "Calculator and division-by-zero tests verified"]],
-    ["How AI helped", ["Claude Code drafted the interpreter, website and tests from my prompts", "Explained lexer, parser and environment design choices", "Generated test programs used to compare three implementations"]],
+    ["How AI helped", ["Claude Code drafted the interpreter, website and tests from my prompts", "Documented lexer, parser and scope design in comments and manuals", "Generated test programs used to compare three implementations"]],
     ["What I learned", ["Syntax vs. semantics is a real separation in code", "Scope is just a chain of environments", "AI output must be tested: several bugs only appeared when I ran it"]],
   ];
   cols.forEach(([head, items], i) => {
@@ -281,7 +281,7 @@ pres.addSection({ title: "Conclusions" });
     s.addText(items.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < items.length - 1 } })),
       { x: x + 0.2, y: 1.8, w: 2.5, h: 3.1, fontSize: 13, color: C.text1, valign: "top", margin: 0, paraSpaceAfter: 8, isTextBox: true, objectName: nm("col-body") });
   });
-  s.addNotes("Personalise this slide with your own experience. The full AI reflection, prompts and the limitations I found are in the appendix and in AI_REFLECTION.md.");
+  s.addNotes("Summarise what was built, how Claude Code helped, and the lessons learned. Prompts and limitations are on slide 18 and in AI_REFLECTION.md.");
 }
 
 // ---------------------------------------------------------------- appendix
@@ -312,15 +312,16 @@ pres.addSection({ title: "Appendix" });
   s.addText("Appendix: AI Prompts and Limitations", { placeholder: "title" });
   labeled(s, "Prompts used", [
     "\"Here is my CMPSC 460 assignment [full text]. Build the website, the interpreter in Python or DrRacket, the calculator program, the PowerPoint and the instructions.\"",
-    "\"Explain how the parser handles operator precedence and how scope works in the interpreter.\"",
-  ], 0.5, 1.15, 4.4, 3.8, 14);
+    "\"just give me all the deliverables in this chat, and my name is nnamdi hill\"",
+    "\"remove draft note and finish reflection for me\"",
+  ], 0.5, 1.15, 4.4, 3.9, 13);
   labeled(s, "Incorrect AI output I caught by testing", [
     "Racket interpreter printed #t / #f after each run - wrapped the call in (void ...)",
     "Token listing showed '\\\\n' instead of '\\n' - fixed the token value",
     "Mobile layout overflowed and a hidden panel appeared - CSS grid min-width and [hidden] rule fixed",
     "JavaScript has one number type, so 7 / 2 risked printing 3.5 - floats are boxed and outputs compared across all three interpreters",
   ], 5.1, 1.15, 4.4, 3.9, 13);
-  s.addNotes("Replace or extend the second prompt with the follow-up prompts you actually used. Explain each limitation in your own words.");
+  s.addNotes("Prompt 1 was the full assignment text; prompts 2 and 3 were follow-ups. Every limitation listed was found by running the code or inspecting screenshots, not by reading the code.");
 }
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Appendix" });
