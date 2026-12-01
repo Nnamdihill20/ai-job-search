@@ -2,7 +2,7 @@
 
 **CMPSC 460 – Principles of Programming Languages**
 Project: *Design and Build Your Own Programming Language Using AI*
-Student: **[Your Name]**
+Student: **Nnamdi Hill**
 
 This project has two parts:
 

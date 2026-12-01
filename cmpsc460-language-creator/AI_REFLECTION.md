@@ -1,6 +1,6 @@
 # Part V – AI Assistance and Reflection
 
-**Student:** [Your Name] · **Course:** CMPSC 460 – Principles of Programming Languages
+**Student:** Nnamdi Hill · **Course:** CMPSC 460 – Principles of Programming Languages
 
 > **Draft note (delete before submitting):** This reflection was drafted from what actually happened while the project was being built. The facts are accurate: the tool used, the first prompt, and the bugs found and fixed. Rewrite it in your own voice, add any other tools or prompts you used, and fill in the bracketed parts. The assignment says you must understand and be able to explain everything you submit.
 

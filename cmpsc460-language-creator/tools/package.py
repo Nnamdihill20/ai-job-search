@@ -30,5 +30,9 @@ with zipfile.ZipFile(OUT / "website.zip", "w", zipfile.ZIP_DEFLATED) as zf:
 with zipfile.ZipFile(OUT / "CMPSC460_Language_Creator_AI_submission.zip", "w", zipfile.ZIP_DEFLATED) as zf:
     add_tree(zf, ROOT, "CMPSC460_Language_Creator_AI")
 
+with zipfile.ZipFile(OUT / "screenshots.zip", "w", zipfile.ZIP_DEFLATED) as zf:
+    for p in sorted((ROOT / "screenshots").glob("*.png")):
+        zf.write(p, f"screenshots/{p.name}")
+
 for z in sorted(OUT.glob("*.zip")):
     print(f"{z.relative_to(ROOT)}  {z.stat().st_size // 1024} KB")

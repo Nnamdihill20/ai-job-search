@@ -7,7 +7,7 @@ const { applyTheme } = require(process.env.PPTX_SKILL + "/scripts/apply_theme.js
 const ROOT = path.resolve(__dirname, "..");
 const SHOT = (f) => path.join(ROOT, "screenshots", f);
 const OUT = path.join(__dirname, "Ember_Language_Creator_AI.pptx");
-const STUDENT = "[Your Name]";
+const STUDENT = "Nnamdi Hill";
 
 const THEME = {
   name: "Ember",
